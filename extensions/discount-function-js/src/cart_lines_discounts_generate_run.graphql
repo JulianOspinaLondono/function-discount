@@ -1,0 +1,24 @@
+query Input($buyCollectionIds: [ID!]) {
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product {
+            id
+            inAnyCollection(ids: $buyCollectionIds)
+          }
+        }
+      }
+    }
+  }
+  discount {
+    discountClasses
+    metafield(namespace: "$app:bogo", key: "function-configuration") {
+      jsonValue
+    }
+  }
+}
